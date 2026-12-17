@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>3일·10일 챌린지 신청서 · 김선미 코치</title>
+  <style>
+    :root {
+      --bg: #fbf8f1;
+      --surface: #ffffff;
+      --input-bg: #f3efe6;
+      --text: #1c1a17;
+      --muted: #767065;
+      --accent: #ff5722;
+      --accent-dark: #e64a19;
+      --yellow: #ffe866;
+      --green: #a8e05f;
+      --dark-btn: #161513;
+      --border: #ebe5d8;
+      --chip-active-bg: #1c1a17;
+      --chip-active-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--yellow);
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .topbar-brand {
+      font-weight: 900;
+      font-size: 17px;
+      color: #1c1a17;
+      text-decoration: none;
+    }
+
+    .topbar-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1c1a17;
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 16px calc(40px + env(safe-area-inset-bottom));
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e6e0d2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .step-title {
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-size: 25px;
+      margin: 0 0 4px;
+      color: #2b4c8c;
+    }
+
+    .step-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .q-label {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .req {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .opt {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .q-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-box input,
+    .q-card textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+    }
+
+    .input-box input:focus,
+    .q-card textarea:focus {
+      border-color: var(--dark-btn);
+      background: #fff;
+    }
+
+    .unit {
+      position: absolute;
+      right: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chips.col {
+      flex-direction: column;
+    }
+
+    .chip {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1.5px solid transparent;
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .chips.col .chip {
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .chip.selected {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-text);
+    }
+
+    .notice-box {
+      background: #fff59d;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .check-row input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-prev {
+      flex: 0 0 96px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-next {
+      flex: 1;
+      background: var(--dark-btn);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      flex: 1;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .err-msg {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .summary-box {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .summary-box.show {
+      display: block;
+    }
+
+    .summary-text {
+      width: 100%;
+      min-height: 180px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      margin: 10px 0;
+    }
+
+    .sms-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 16px;
+      padding: 14px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="./">← 김선미 코치 홈</a>
+    <span class="topbar-title">챌린지 신청서</span>
+  </header>
+
+  <main class="wrap">
+    <div class="progress-head">
+      <span id="stepTitleTop">1. 기본 정보</span>
+      <span id="stepCount">1 / 6</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width: 16.66%;"></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <section class="step-panel active" data-step="1" data-label="1. 기본 정보">
+      <h1 class="step-title">반가워요! 👋</h1>
+      <p class="step-sub">빈칸을 눌러서 적어주세요</p>
+
+      <div class="q-card">
+        <div class="q-label">희망 프로그램 <span class="req">필수</span></div>
+        <div class="chips col" data-key="program" data-single>
+          <button type="button" class="chip selected" data-val="3일 체험패키지 (39,000원)">🔥 3일 체험패키지 (39,000원)</button>
+          <button type="button" class="chip" data-val="10일 체험패키지 (119,000원)">✨ 10일 체험패키지 (119,000원)</button>
+          <button type="button" class="chip" data-val="부업으로 월 50만 원 벌기 문의">💼 부업으로 월 50만 원 벌기 문의</button>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">이름 <span class="req">필수</span></div>
+        <div class="input-box">
+          <input type="text" id="name" placeholder="예) 김선미" />
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">연락처 <span class="req">필수</span></div>
+        <div class="input-box">
+          <input type="tel" id="phone" placeholder="예) 01012345678" />
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">사는 지역 <span class="req">필수</span></div>
+        <div class="q-hint">어디 사시는지 알려주시면 맞춰서 안내해 드려요</div>
+        <div class="input-box">
+          <input type="text" id="region" placeholder="예) 김해 삼계동" />
+        </div>
+      </div>
+
+      <div class="err-msg" id="err-1">이름, 연락처, 사는 지역을 모두 입력해 주세요.</div>
+      <div class="nav-row">
+        <button type="button" class="btn-next" onclick="nextStep(1)">다음 →</button>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step-panel" data-step="2" data-label="2. 지금 내 몸은?">
+      <h1 class="step-title">지금 내 몸은? 📏</h1>
+      <p class="step-sub">숫자는 칸에 적고, 동그라미는 눌러서 골라주세요</p>
+
+      <div class="q-card">
+        <div class="q-label">Q1. 키는 몇 cm인가요?</div>
+        <div class="input-box">
+          <input type="number" id="height" placeholder="예) 162" />
+          <span class="unit">cm</span>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Q2. 연령대는 어떻게 되시나요?</div>
+        <div class="chips" data-key="age" data-single>
+          <button type="button" class="chip" data-val="20대">20대</button>
+          <button type="button" class="chip" data-val="30대">30대</button>
+          <button type="button" class="chip" data-val="40대">40대</button>
+          <button type="button" class="chip" data-val="50대">50대</button>
+          <button type="button" class="chip" data-val="60대 이상">60대 이상</button>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Q3. 현재 체중은 몇 kg인가요?</div>
+        <div class="input-box">
+          <input type="number" id="curWeight" placeholder="예) 65" />
+          <span class="unit">kg</span>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Q4. 목표 체중은 몇 kg인가요?</div>
+        <div class="input-box">
+          <input type="number" id="goalWeight" placeholder="예) 55" />
+          <span class="unit">kg</span>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Q5. 최근 6개월 동안 체중 변화는 어떤가요?</div>
+        <div class="chips col" data-key="weightChange" data-single>
+          <button type="button" class="chip" data-val="5kg 이상 증가">5kg 이상 증가</button>
+          <button type="button" class="chip" data-val="3~5kg 증가">3~5kg 증가</button>
+          <button type="button" class="chip" data-val="큰 변화 없음">큰 변화 없음</button>
+          <button type="button" class="chip" data-val="조금 감소했다">조금 감소했다</button>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn-prev" onclick="goStep(1)">← 이전</button>
+        <button type="button" class="btn-next" onclick="goStep(3)">다음 →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step-panel" data-step="3" data-label="3. 생활 습관">
+      <h1 class="step-title">평소 생활 습관은? ⏰</h1>
+      <p class="step-sub">가장 가까운 항목을 눌러 주세요</p>
+
+      <div class="q-card">
+        <div class="q-label">Q6. 현재 식사 패턴은 어떤가요?</div>
+        <div class="chips col" data-key="mealPattern" data-single>
+          <button type="button" class="chip" data-val="하루 3끼 규칙적으로 먹는다">하루 3끼 규칙적으로 먹는다</button>
+          <button type="button" class="chip" data-val="하루 2끼 정도 먹는다">하루 2끼 정도 먹는다</button>
+          <button type="button" class="chip" data-val="하루 1끼 또는 불규칙하다">하루 1끼 또는 불규칙하다</button>
+          <button type="button" class="chip" data-val="야식이 많다">야식이 많다</button>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Q7. 평균 수면 시간은 어느 정도인가요?</div>
+        <div class="chips" data-key="sleep" data-single>
+          <button type="button" class="chip" data-val="5시간 이하">5시간 이하</button>
+          <button type="button" class="chip" data-val="6~7시간">6~7시간</button>
+          <button type="button" class="chip" data-val="8시간 이상">8시간 이상</button>
+          <button type="button" class="chip" data-val="불규칙하다">불규칙하다</button>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Q8. 현재 운동 습관은 어떤가요?</div>
+        <div class="chips" data-key="exercise" data-single>
+          <button type="button" class="chip" data-val="거의 하지 않는다">거의 하지 않는다</button>
+          <button type="button" class="chip" data-val="주 1~2회">주 1~2회</button>
+          <button type="button" class="chip" data-val="주 3회 이상">주 3회 이상</button>
+          <button type="button" class="chip" data-val="매일 운동한다">매일 운동한다</button>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Q9. 현재 변비가 있으신가요?</div>
+        <div class="chips" data-key="constipation" data-single>
+          <button type="button" class="chip" data-val="없다">없다</button>
+          <button type="button" class="chip" data-val="가끔 있다">가끔 있다</button>
+          <button type="button" class="chip" data-val="자주 있다">자주 있다</button>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn-prev" onclick="goStep(2)">← 이전</button>
+        <button type="button" class="btn-next" onclick="goStep(4)">다음 →</button>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step-panel" data-step="4" data-label="4. 다이어트 경험과 고민">
+      <h1 class="step-title">다이어트 고민 체크 💭</h1>
+      <p class="step-sub">해당되는 것은 여러 개 골라도 좋아요</p>
+
+      <div class="q-card">
+        <div class="q-label">Q10. 지금까지 다이어트를 어떤 방식으로 해보셨나요?</div>
+        <div class="q-hint">복수 선택 가능</div>
+        <div class="chips col" data-key="pastDiet">
+          <button type="button" class="chip" data-val="혼자 해봤다">혼자 해봤다</button>
+          <button type="button" class="chip" data-val="PT 또는 프로그램 도움을 받아봤다">PT 또는 프로그램 도움을 받아봤다</button>
+          <button type="button" class="chip" data-val="병원 다이어트, 약을 해봤다">병원 다이어트, 약을 해봤다</button>
+          <button type="button" class="chip" data-val="제대로 해본 적 없다">제대로 해본 적 없다</button>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Q11. 다이어트를 할 때 가장 어려웠던 점은 무엇인가요?</div>
+        <div class="q-hint">복수 선택 가능</div>
+        <div class="chips" data-key="hardest">
+          <button type="button" class="chip" data-val="식단 조절">식단 조절</button>
+          <button type="button" class="chip" data-val="운동 지속">운동 지속</button>
+          <button type="button" class="chip" data-val="혼자 하다 포기">혼자 하다 포기</button>
+          <button type="button" class="chip" data-val="요요">요요</button>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Q12. 현재 가장 고민되는 부분은 무엇인가요?</div>
+        <div class="q-hint">복수 선택 가능</div>
+        <div class="chips" data-key="concern">
+          <button type="button" class="chip" data-val="뱃살">뱃살</button>
+          <button type="button" class="chip" data-val="체중 증가">체중 증가</button>
+          <button type="button" class="chip" data-val="체력 저하">체력 저하</button>
+          <button type="button" class="chip" data-val="붓기">붓기</button>
+          <button type="button" class="chip" data-val="건강 관리">건강 관리</button>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn-prev" onclick="goStep(3)">← 이전</button>
+        <button type="button" class="btn-next" onclick="goStep(5)">다음 →</button>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="step-panel" data-step="5" data-label="5. 건강 상태 확인">
+      <h1 class="step-title">건강 상태 확인 🩺</h1>
+      <p class="step-sub">안전한 맞춤 안내를 위해 꼭 알려주세요</p>
+
+      <div class="q-card">
+        <div class="q-label">Q13. 현재 병원에서 진단받은 질환이 있으신가요?</div>
+        <div class="q-hint">복수 선택 가능</div>
+        <div class="chips" data-key="disease">
+          <button type="button" class="chip" data-val="없다">없다</button>
+          <button type="button" class="chip" data-val="당뇨">당뇨</button>
+          <button type="button" class="chip" data-val="고혈압">고혈압</button>
+          <button type="button" class="chip" data-val="갑상선 질환">갑상선 질환</button>
+          <button type="button" class="chip" data-val="신장 질환">신장 질환</button>
+          <button type="button" class="chip" data-val="기타">기타</button>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Q14. 현재 병원에서 처방받아 복용 중인 약이 있으신가요?</div>
+        <div class="chips" data-key="medicine" data-single>
+          <button type="button" class="chip" data-val="없다">없다</button>
+          <button type="button" class="chip" data-val="있다">있다</button>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Q15. 특정 식품에 알레르기가 있으신가요?</div>
+        <div class="chips" data-key="allergy">
+          <button type="button" class="chip" data-val="없다">없다</button>
+          <button type="button" class="chip" data-val="대두">대두</button>
+          <button type="button" class="chip" data-val="유제품">유제품</button>
+          <button type="button" class="chip" data-val="기타">기타</button>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">Q16. 현재 임신 중이거나 수유 중이신가요?</div>
+        <div class="chips" data-key="pregnant" data-single>
+          <button type="button" class="chip" data-val="해당 없음">해당 없음</button>
+          <button type="button" class="chip" data-val="임신 중">임신 중</button>
+          <button type="button" class="chip" data-val="수유 중">수유 중</button>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn-prev" onclick="goStep(4)">← 이전</button>
+        <button type="button" class="btn-next" onclick="goStep(6)">다음 →</button>
+      </div>
+    </section>
+
+    <!-- STEP 6 -->
+    <section class="step-panel" data-step="6" data-label="6. 신청 마무리">
+      <h1 class="step-title">거의 다 왔어요! 🔥</h1>
+      <p class="step-sub">마지막 내용 확인 후 문자로 바로 전송해 주세요</p>
+
+      <div class="q-card">
+        <div class="q-label">Q17. 프로그램 참여 의지는 어느 정도인가요?</div>
+        <div class="chips" data-key="will" data-single>
+          <button type="button" class="chip" data-val="적극 참여할게요! 💪">적극 참여할게요! 💪</button>
+          <button type="button" class="chip" data-val="더 고민해볼게요">더 고민해볼게요</button>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">어떻게 연락받고 싶으세요? <span class="req">필수</span></div>
+        <div class="chips" data-key="contactWay" data-single>
+          <button type="button" class="chip" data-val="카톡으로">💬 카톡으로</button>
+          <button type="button" class="chip" data-val="문자로">📱 문자로</button>
+          <button type="button" class="chip" data-val="통화로">📞 통화로</button>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">연락 편한 시간 <span class="opt">(선택)</span></div>
+        <div class="input-box">
+          <input type="text" id="contactTime" placeholder="예) 평일 저녁 8시 이후, 주말 오전" />
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">각오 한마디! <span class="opt">(선택)</span></div>
+        <textarea id="motto" rows="2" placeholder="예) 이번엔 진짜 뱃살 빼볼게요!"></textarea>
+      </div>
+
+      <div class="q-card">
+        <div class="notice-box">📩 입금 계좌는 신청 확인 후 김선미 코치가 직접 문자로 보내드려요</div>
+        <label class="check-row">
+          <input type="checkbox" id="chkNotice" />
+          <span>확인했어요 <span class="req">필수</span></span>
+        </label>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">입금자명 <span class="opt">(체험 신청 시)</span></div>
+        <div class="input-box">
+          <input type="text" id="depositor" placeholder="입금하실 분 성함" />
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-label">제품발송 주소 <span class="opt">(체험 신청 시)</span></div>
+        <textarea id="address" rows="2" placeholder="우편번호, 주소, 동·호수까지 적어주세요"></textarea>
+      </div>
+
+      <div class="q-card">
+        <label class="check-row">
+          <input type="checkbox" id="chkPrivacy" />
+          <span>개인정보 수집 및 이용에 동의해요 <span class="req">필수</span></span>
+        </label>
+        <div class="q-hint" style="margin: 6px 0 0 30px;">상담 및 체험 안내 목적으로만 사용됩니다.</div>
+      </div>
+
+      <div class="err-msg" id="err-6">연락 방법과 필수 동의 체크를 확인해 주세요.</div>
+
+      <div class="nav-row">
+        <button type="button" class="btn-prev" onclick="goStep(5)">← 이전</button>
+        <button type="button" class="btn-submit" onclick="finishForm()">🔥 신청서 문자로 보내기</button>
+      </div>
+
+      <div class="summary-box" id="summaryBox">
+        <strong>📱 문자 앱이 자동으로 열리지 않으면 아래 내용을 복사해 010-7143-1404로 보내주세요!</strong>
+        <textarea class="summary-text" id="summaryText" readonly></textarea>
+        <a class="sms-btn" id="smsLink" href="sms:01071431404">📩 문자 앱 열어서 전송하기 (010-7143-1404)</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      program: ['3일 체험패키지 (39,000원)'],
+      age: [],
+      weightChange: [],
+      mealPattern: [],
+      sleep: [],
+      exercise: [],
+      constipation: [],
+      pastDiet: [],
+      hardest: [],
+      concern: [],
+      disease: [],
+      medicine: [],
+      allergy: [],
+      pregnant: [],
+      will: [],
+      contactWay: []
+    };
+
+    document.querySelectorAll('.chips').forEach((group) => {
+      const key = group.getAttribute('data-key');
+      const single = group.hasAttribute('data-single');
+      group.querySelectorAll('.chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-val');
+          if (single) {
+            group.querySelectorAll('.chip').forEach((b) => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            state[key] = [val];
+          } else {
+            btn.classList.toggle('selected');
+            if (btn.classList.contains('selected')) {
+              if (!state[key].includes(val)) state[key].push(val);
+            } else {
+              state[key] = state[key].filter((v) => v !== val);
+            }
+          }
+        });
+      });
+    });
+
+    function goStep(step) {
+      document.querySelectorAll('.step-panel').forEach((p) => p.classList.remove('active'));
+      const target = document.querySelector(`.step-panel[data-step="${step}"]`);
+      target.classList.add('active');
+      document.getElementById('stepTitleTop').textContent = target.getAttribute('data-label');
+      document.getElementById('stepCount').textContent = `${step} / 6`;
+      document.getElementById('progressFill').style.width = `${(step / 6) * 100}%`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextStep(cur) {
+      if (cur === 1) {
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const region = document.getElementById('region').value.trim();
+        const err = document.getElementById('err-1');
+        if (!name || !phone || !region) {
+          err.style.display = 'block';
+          return;
+        }
+        err.style.display = 'none';
+        goStep(2);
+      }
+    }
+
+    function valOrDash(v) {
+      return v && v.length ? (Array.isArray(v) ? v.join(', ') : v) : '-';
+    }
+
+    function finishForm() {
+      const err = document.getElementById('err-6');
+      const chkNotice = document.getElementById('chkNotice').checked;
+      const chkPrivacy = document.getElementById('chkPrivacy').checked;
+      if (!state.contactWay.length || !chkNotice || !chkPrivacy) {
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+
+      const lines = [
+        '[챌린지 · 상담 신청서]',
+        `■ 희망: ${valOrDash(state.program)}`,
+        `■ 이름: ${document.getElementById('name').value.trim()}`,
+        `■ 연락처: ${document.getElementById('phone').value.trim()}`,
+        `■ 지역: ${document.getElementById('region').value.trim()}`,
+        '',
+        `• 키/연령: ${valOrDash(document.getElementById('height').value.trim())}cm / ${valOrDash(state.age)}`,
+        `• 현재→목표 체중: ${valOrDash(document.getElementById('curWeight').value.trim())}kg → ${valOrDash(document.getElementById('goalWeight').value.trim())}kg`,
+        `• 6개월 체중변화: ${valOrDash(state.weightChange)}`,
+        `• 식사/수면/운동/변비: ${valOrDash(state.mealPattern)} / ${valOrDash(state.sleep)} / ${valOrDash(state.exercise)} / 변비(${valOrDash(state.constipation)})`,
+        `• 다이어트 경험: ${valOrDash(state.pastDiet)}`,
+        `• 어려웠던 점: ${valOrDash(state.hardest)}`,
+        `• 고민 부위: ${valOrDash(state.concern)}`,
+        `• 질환/약/알레르기/임신·수유: ${valOrDash(state.disease)} / 약(${valOrDash(state.medicine)}) / 알레르기(${valOrDash(state.allergy)}) / ${valOrDash(state.pregnant)}`,
+        '',
+        `• 참여 의지: ${valOrDash(state.will)}`,
+        `• 희망 연락: ${valOrDash(state.contactWay)} (${valOrDash(document.getElementById('contactTime').value.trim())})`,
+        `• 각오: ${valOrDash(document.getElementById('motto').value.trim())}`,
+        `• 입금자명: ${valOrDash(document.getElementById('depositor').value.trim())}`,
+        `• 발송주소: ${valOrDash(document.getElementById('address').value.trim())}`
+      ];
+
+      const bodyText = lines.join('\n');
+      document.getElementById('summaryText').value = bodyText;
+      document.getElementById('summaryBox').classList.add('show');
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const sep = isIOS ? '&' : '?';
+      const smsHref = `sms:01071431404${sep}body=${encodeURIComponent(bodyText)}`;
+      const smsLink = document.getElementById('smsLink');
+      smsLink.href = smsHref;
+      window.location.href = smsHref;
+    }
+  </script>
+</body>
+</html>
