@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>코치 고객상담 스크립트</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --green: #15803D;
+    --amber: #B45309;
+    --red: #B91C1C;
+    --sheet-shadow: 0 8px 28px rgb(0 0 0 / .14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --green: #4ADE80;
+      --amber: #FBBF24;
+      --red: #F87171;
+      --sheet-shadow: 0 8px 28px rgb(0 0 0 / .45);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button, input, textarea, select {
+    font-family: inherit;
+    color: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: none;
+    outline: none;
+  }
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .header-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .title-pic {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .subtitle {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--quiet);
+  }
+  .add-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 120ms ease-out;
+  }
+  .add-btn:active { transform: scale(.97); }
+  .motto-bar {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .motto-bar strong {
+    font-weight: 700;
+  }
+  .controls-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 560px) {
+    .controls-row {
+      grid-template-columns: 1.4fr 0.9fr;
+    }
+  }
+  .field-box {
+    background: var(--fill);
+    border-radius: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .field-box:focus-within {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .field-box input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 15px;
+    background: transparent;
+  }
+  .field-box input::placeholder {
+    color: var(--faint);
+  }
+  .clear-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--quiet);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .clear-btn:active { transform: scale(.94); }
+  .glyph {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: block;
+  }
+  .chips-wrap {
+    min-width: 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 0;
+    scrollbar-width: none;
+  }
+  .chips-wrap::-webkit-scrollbar { display: none; }
+  .chip {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--quiet);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+    font-weight: 600;
+  }
+  .count-line {
+    padding: 0 4px;
+    font-size: 13px;
+    color: var(--quiet);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  @media (min-width: 700px) {
+    .list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+  .script-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .script-card.wide-card {
+    grid-column: 1 / -1;
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .cat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .card-actions-top {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .icon-btn:active { transform: scale(.94); }
+  .icon-btn.starred {
+    color: var(--amber);
+  }
+  .script-body {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-size: 14.5px;
+    line-height: 1.62;
+    white-space: pre-wrap;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .tip-line {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
+  .card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .copy-btn {
+    flex: 1;
+    min-height: 44px;
+    border-radius: 12px;
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 150ms ease-out;
+  }
+  .copy-btn:active { transform: scale(.97); }
+  .copy-btn.copied {
+    background: var(--green);
+    color: #FFFFFF;
+  }
+  .practice-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .practice-row label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-bottom: 5px;
+  }
+  .practice-row textarea, .practice-row input[type="text"] {
+    width: 100%;
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    min-height: 44px;
+  }
+  .practice-row textarea {
+    min-height: 68px;
+    resize: vertical;
+  }
+  .practice-row textarea:focus, .practice-row input[type="text"]:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .reset-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .principle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .principle-item {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .principle-num {
+    font-weight: 700;
+    color: var(--quiet);
+    flex-shrink: 0;
+  }
+  .empty-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 28px 18px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+    grid-column: 1 / -1;
+  }
+  /* Sheet modal */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / .42);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 40;
+    padding: 12px;
+  }
+  .sheet-backdrop.open { display: flex; }
+  .sheet {
+    width: 100%;
+    max-width: 520px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: var(--sheet-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sheet-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .sheet label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .sheet select, .sheet input[type="text"], .sheet textarea {
+    width: 100%;
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 15px;
+    min-height: 44px;
+  }
+  .sheet textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .sheet select:focus, .sheet input[type="text"]:focus, .sheet textarea:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .sheet-btns {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .btn-secondary {
+    flex: 1;
+    min-height: 44px;
+    border-radius: 12px;
+    background: var(--fill);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary {
+    flex: 1.5;
+    min-height: 44px;
+    border-radius: 12px;
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-danger {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--red);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(12px);
+    background: var(--key);
+    color: var(--on-key);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+    z-index: 60;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .sr-copy {
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="glyph-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="glyph-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></symbol>
+  <symbol id="glyph-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol>
+</svg>
+
+<div class="wrap">
+  <section class="header-card">
+    <div class="title-row">
+      <div class="title-left">
+        <img class="title-pic" src="speech-bubbles.png" alt="">
+        <div>
+          <h1>SM팀 신규 고객 확보 실전 스크립트</h1>
+          <p class="subtitle">고객 발굴부터 체험, 재등록, 사업자 연결까지 · 누르면 바로 복사</p>
+        </div>
+      </div>
+      <button class="add-btn" id="openAddBtn" type="button">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+        <span>문구 추가</span>
+      </button>
+    </div>
+
+    <div class="motto-bar">
+      <strong>SM팀 핵심 문장 ·</strong> “고객을 많이 설득하는 코치보다 고객의 필요를 정확히 이해하고 끝까지 소통하는 코치가 되자.”
+    </div>
+
+    <div class="controls-row">
+      <div class="field-box">
+        <svg class="glyph" style="color:var(--quiet)" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        <input id="searchInput" type="search" placeholder="상황이나 키워드 검색 (예: 지인, DM, 가격, 3일, 부업)">
+        <button class="clear-btn" id="clearSearchBtn" type="button" aria-label="검색어 지우기" style="display:none">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="field-box">
+        <svg class="glyph" style="color:var(--quiet)" aria-hidden="true"><use href="#glyph-user"></use></svg>
+        <input id="nameInput" type="text" placeholder="고객 이름 넣기 (예: 지영)">
+        <button class="clear-btn" id="clearNameBtn" type="button" aria-label="이름 지우기" style="display:none">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="chips-wrap" id="chipsWrap" aria-label="상황별 분류"></nav>
+
+  <div class="count-line">
+    <span id="countText">전체 문구</span>
+    <span>{이름} 칸은 입력한 이름으로 바뀌어요</span>
+  </div>
+
+  <main class="list" id="scriptList"></main>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">새 상담 문구 추가</h2>
+      <button class="clear-btn" id="closeSheetBtn" type="button" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div>
+      <label for="formCategory">상황 분류</label>
+      <select id="formCategory">
+        <option value="1. 고객 발굴">1. 고객 발굴</option>
+        <option value="2. 필요 파악 질문">2. 필요 파악 질문</option>
+        <option value="3. 체험·제품 안내">3. 체험·제품 안내</option>
+        <option value="4. 가격·거절 대응">4. 가격·거절 대응</option>
+        <option value="5. 체험 케어·재등록">5. 체험 케어·재등록</option>
+        <option value="6. 사업자 연결">6. 사업자 연결</option>
+        <option value="도전다이어트 권유">도전다이어트 권유</option>
+      </select>
+    </div>
+    <div>
+      <label for="formTitle">상황 제목</label>
+      <input id="formTitle" type="text" placeholder="예: 10일 체험 종료 후 재구매 문의">
+    </div>
+    <div>
+      <label for="formBody">상담 문구 ({이름}을 쓰면 고객 이름으로 자동 변환)</label>
+      <textarea id="formBody" placeholder="안녕하세요 {이름}! 오늘 컨디션은 어떠신가요?"></textarea>
+    </div>
+    <div>
+      <label for="formTip">코치 메모 (선택)</label>
+      <input id="formTip" type="text" placeholder="예: 사진 후기 요청 전 먼저 안부 묻기">
+    </div>
+    <div class="sheet-btns">
+      <button class="btn-danger" id="deleteScriptBtn" type="button" style="display:none">삭제</button>
+      <button class="btn-secondary" id="cancelSheetBtn" type="button">취소</button>
+      <button class="btn-primary" id="saveScriptBtn" type="button">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">문구를 복사했어요</div>
+<textarea class="sr-copy" id="srCopy" aria-hidden="true" tabindex="-1"></textarea>
+
+<script>
+const CATEGORIES = [
+  '전체',
+  '즐겨찾기',
+  '1. 고객 발굴',
+  '2. 필요 파악 질문',
+  '3. 체험·제품 안내',
+  '4. 가격·거절 대응',
+  '5. 체험 케어·재등록',
+  '6. 사업자 연결',
+  '도전다이어트 권유',
+  '7. 신규 코치 실습',
+  '8. 실천 원칙'
+];
+
+const DEFAULT_SCRIPTS = [
+  /* 1. 고객 발굴 (지인 + SNS) */
+  {
+    id: 'find-1',
+    cat: '1. 고객 발굴',
+    title: '지인 ① 오랜만에 연락하는 지인',
+    body: '{이름}, 잘 지내시죠? 요즘 제가 건강관리와 생활습관 관리 프로그램을 진행하고 있어요. 무조건 다이어트보다는 식습관과 일상 루틴을 함께 점검하는 방식이에요. 혹시 요즘 건강관리나 체중관리에 관심 있으세요?',
+    tip: '1. 지인 고객 발굴 · 부담 없이 근황과 함께 꺼내기 좋아요.'
+  },
+  {
+    id: 'find-2',
+    cat: '1. 고객 발굴',
+    title: '지인 ② 운동에 관심 있는 지인',
+    body: '{이름}, 요즘 운동은 하고 계세요? 제가 부담 없이 시작할 수 있는 3일 체험 프로그램을 안내하고 있어요. 직접 경험해 보고 본인에게 맞는 관리 방법인지 확인해 보실 수 있는데, 관심 있으세요?',
+    tip: '1. 지인 고객 발굴 · 길게 권하기보다 3일 체험으로 문을 열어주세요.'
+  },
+  {
+    id: 'find-3',
+    cat: '1. 고객 발굴',
+    title: 'SNS ① 인스타그램 게시물에 반응한 사람',
+    body: '{이름}, 게시물 봐주셔서 감사해요! 혹시 요즘 건강관리나 체중관리 중에 가장 신경 쓰이는 부분이 있으세요?',
+    tip: '2. SNS 고객 유입 · 좋아요·댓글 반응에 바로 질문을 건네세요.'
+  },
+  {
+    id: 'find-4',
+    cat: '1. 고객 발굴',
+    title: 'SNS ② 스토리에 답장을 보낸 사람',
+    body: '{이름}, 관심 가져주셔서 감사해요. 제가 요즘 식습관과 생활습관을 함께 점검하는 프로그램을 운영하고 있어요. 어떤 부분이 가장 궁금하세요?',
+    tip: '2. SNS 고객 유입 · 궁금한 지점부터 먼저 물어보세요.'
+  },
+  {
+    id: 'find-5',
+    cat: '1. 고객 발굴',
+    title: 'SNS ③ DM으로 먼저 문의한 고객',
+    body: '{이름}, 문의 주셔서 감사합니다. 먼저 어떤 부분을 관리하고 싶으신지 여쭤봐도 될까요? 체중관리, 식습관, 운동 습관 등 현재 상황에 맞춰 안내해 드릴게요.',
+    tip: '2. SNS 고객 유입 · 가격 설명 전에 고객의 현재 상황부터 확인해요.'
+  },
+
+  /* 2. 필요 파악 질문 */
+  {
+    id: 'need-1',
+    cat: '2. 필요 파악 질문',
+    title: '고객의 필요를 파악하는 질문 6가지',
+    body: '• 요즘 가장 신경 쓰이는 건강관리 부분은 무엇인가요?\n• 평소 식사는 규칙적으로 하시는 편인가요?\n• 운동은 얼마나 자주 하고 계세요?\n• 혼자 관리할 때 가장 어려운 점은 무엇인가요?\n• 이번에 관리를 시작한다면 어떤 부분부터 바꾸고 싶으세요?\n• 어떤 방식으로 관리하면 꾸준히 실천할 수 있을 것 같으세요?',
+    tip: '코치 실천 포인트: 프로그램을 설명하기 전에 먼저 질문하고 충분히 듣습니다. 질문 2~3개를 자연스럽게 선택해 대화하고, 고객의 답변을 바탕으로 필요한 내용을 안내하세요.'
+  },
+
+  /* 3. 체험·제품 안내 */
+  {
+    id: 'exp-1',
+    cat: '3. 체험·제품 안내',
+    title: '4-① 3일 체험 제안 스크립트',
+    body: '{이름}, 처음부터 길게 시작하기보다는 3일 동안 식습관과 생활패턴을 점검해 보시는 건 어떠세요? 체험을 통해 관리 방식과 프로그램 구성을 직접 경험해 보실 수 있어요.',
+    tip: '3일 체험패키지(39,000원) 입문 제안 시 사용하세요.'
+  },
+  {
+    id: 'exp-2',
+    cat: '3. 체험·제품 안내',
+    title: '4-② 10일 체험 제안 스크립트',
+    body: '{이름}, 조금 더 체계적으로 경험해 보고 싶으시면 10일 프로그램도 있어요. 식사와 생활습관을 점검하고 중간중간 피드백을 드리는 방식이에요. 프로그램 구성과 비용을 먼저 안내해 드릴게요.',
+    tip: '10일 체험패키지(119,000원) 체계적 관리 제안 시 사용하세요.'
+  },
+  {
+    id: 'exp-3',
+    cat: '3. 체험·제품 안내',
+    title: '4-③ 체험을 결정한 고객에게',
+    body: '좋아요 {이름}! 시작 전에 프로그램 구성과 비용, 진행 방법을 자세히 안내해 드릴게요. 본인에게 맞는 방식인지 확인한 후 편하게 결정하시면 됩니다.',
+    tip: '시작 전 구성·비용·진행 방법을 명확히 안내하고 선택을 존중하세요.'
+  },
+  {
+    id: 'exp-4',
+    cat: '3. 체험·제품 안내',
+    title: '5. 제품 및 프로그램 설명 스크립트',
+    body: '{이름}, 이 프로그램은 제품만 전달하는 방식이 아니라, 일상 속 식습관과 영양관리 방법을 함께 점검하는 프로그램이에요. 제품은 구성과 섭취 방법을 충분히 안내해 드리고, 개인의 상황에 맞게 선택하실 수 있도록 도와드릴게요.',
+    tip: '반드시 안내할 5가지: ① 제품 종류·기본 정보 ② 섭취 방법·주의사항 ③ 제품 가격·프로그램 비용 ④ 포함 관리 내용 ⑤ 추가 구매 여부·선택 사항'
+  },
+  {
+    id: 'exp-6',
+    cat: '3. 체험·제품 안내',
+    title: '웨일 화상 \'오늘도 건강\' 온라인 커뮤니티 안내',
+    body: '{이름}, 집에서 편하게 참여하실 수 있는 온라인 뉴트리션 커뮤니티도 있어요!\n매일 웨일 화상으로 50분 동안 코치와 함께 운동도 하고 영양도 챙기면서 좋은 습관을 만드는 공간이에요. 혼자 하면 흐지부지되기 쉬운데, 함께하면 훨씬 꾸준히 이어가실 수 있답니다.',
+    tip: '센터 방문이 어렵거나 타지역 고객에게 연결하기 좋아요.'
+  },
+
+  /* 4. 가격·거절 대응 */
+  {
+    id: 'obj-1',
+    cat: '4. 가격·거절 대응',
+    title: '고객: "비용이 얼마예요?"',
+    body: '{이름}, 기간과 구성에 따라 달라요. 포함되는 제품과 관리 내용, 추가 비용 여부까지 정확하게 안내해 드릴게요.',
+    tip: '금액만 던지지 말고 포함 제품·관리 내용·추가 비용 여부를 함께 안내하세요.'
+  },
+  {
+    id: 'obj-2',
+    cat: '4. 가격·거절 대응',
+    title: '고객: "생각해 볼게요."',
+    body: '네 {이름}, 충분히 생각해 보세요. 궁금한 점이 생기면 언제든 편하게 물어보세요.',
+    tip: '조급하게 설득하지 않고 고객의 선택을 존중해요.'
+  },
+  {
+    id: 'obj-3',
+    cat: '4. 가격·거절 대응',
+    title: '고객: "시간이 없어요."',
+    body: '{이름}, 바쁜 일상에서도 실천할 수 있는 방법이 있는지 함께 살펴볼게요.',
+    tip: '하루 생활 루틴을 듣고 짧은 영양·습관 루틴부터 맞춰 보세요.'
+  },
+  {
+    id: 'obj-4',
+    cat: '4. 가격·거절 대응',
+    title: '고객: "비용이 부담돼요."',
+    body: '{이름}, 무리해서 시작하실 필요는 없어요. 예산에 맞는 방법이 있는지 먼저 확인해 볼게요.',
+    tip: '무리하게 권하지 않고 3일 체험 등 예산에 맞는 대안을 확인해 드려요.'
+  },
+  {
+    id: 'obj-5',
+    cat: '4. 가격·거절 대응',
+    title: '고객: "혼자 해볼게요."',
+    body: '좋아요 {이름}! 필요하실 때 식습관이나 관리 방법에 대해 궁금한 점을 물어보세요.',
+    tip: '거절 시에도 좋은 관계와 소통 창구를 열어 두세요.'
+  },
+  {
+    id: 'obj-6',
+    cat: '4. 가격·거절 대응',
+    title: '고객: "효과가 있을까요?"',
+    body: '{이름}, 개인마다 결과는 달라요. 생활습관과 실천 정도를 점검하면서 본인에게 맞는 방법을 찾아가는 과정이에요.',
+    tip: '건강 효과나 체중 감량 결과를 보장하지 않는 SM팀 원칙을 지키세요.'
+  },
+
+  /* 5. 체험 케어·재등록 */
+  {
+    id: 'care-1',
+    cat: '5. 체험 케어·재등록',
+    title: '7-① 체험 첫날 안내',
+    body: '{이름}, 오늘부터 시작해 보시네요! 처음부터 무리하게 바꾸기보다는 안내드린 방법을 하나씩 실천해 보세요. 궁금하거나 불편한 점은 언제든 말씀해 주세요.',
+    tip: '첫날은 부담을 낮추고 하나씩 실천하도록 격려하세요.'
+  },
+  {
+    id: 'care-2',
+    cat: '5. 체험 케어·재등록',
+    title: '7-② 체험 중간 점검',
+    body: '{이름}, 며칠 실천해 보시니 어떠세요? 식사나 생활패턴에서 달라진 점이 있었나요? 어려운 부분이 있다면 함께 조정해 볼게요.',
+    tip: '작은 변화와 어려운 점을 듣고 루틴을 함께 조정해 주세요.'
+  },
+  {
+    id: 'care-3',
+    cat: '5. 체험 케어·재등록',
+    title: '7-③ 체험 마지막 날',
+    body: '{이름}, 체험 기간 동안 직접 경험해 보셨는데 어떠셨어요? 가장 도움이 됐던 부분과 아쉬웠던 부분을 알려주세요. 앞으로 어떻게 관리하면 좋을지 함께 정리해 볼게요.',
+    tip: '체험 소감을 듣고 다음 단계(재등록 또는 소개)로 자연스럽게 이어가세요.'
+  },
+  {
+    id: 'care-4',
+    cat: '5. 체험 케어·재등록',
+    title: '8. 체험 후 재등록 연결 스크립트',
+    body: '{이름}, 이번 체험을 통해 본인에게 맞는 관리 방법을 확인하셨을 것 같아요. 앞으로도 꾸준히 관리하고 싶으시다면 기간별 프로그램을 안내해 드릴게요. 구성과 비용을 비교해 보시고 편한 방향으로 결정하시면 됩니다.',
+    tip: 'DS 멤버(25%~ 할인) · 1달 프로그램 등 구성과 비용을 비교 안내하세요.'
+  },
+  {
+    id: 'care-5',
+    cat: '5. 체험 케어·재등록',
+    title: '8. 소개 연결 스크립트',
+    body: '{이름}, 혹시 주변에 함께 건강관리를 시작하고 싶은 분이 계시면 이 프로그램을 소개해 주셔도 좋아요. 원하시는 분에게만 자세히 안내해 드릴게요.',
+    tip: '만족한 고객에게 원하시는 분 위주로 부담 없이 소개를 열어주세요.'
+  },
+
+  /* 6. 사업자 연결 */
+  {
+    id: 'biz-1',
+    cat: '6. 사업자 연결',
+    title: '9-① 관심 확인',
+    body: '{이름}, 제가 하는 일을 보시면서 혹시 이런 활동에도 관심이 생기셨나요? 고객으로 관리받는 것과 별개로, 이 분야에서 부업이나 사업을 알아보는 방법도 있어요.',
+    tip: '프로그램에 만족하고 부업·사업에 관심을 보일 때 꺼내세요.'
+  },
+  {
+    id: 'biz-2',
+    cat: '6. 사업자 연결',
+    title: '9-② 사업 설명 제안',
+    body: '{이름}, 관심 있으시면 실제로 어떤 활동을 하는지, 시작할 때 필요한 비용과 시간, 수익 구조는 어떻게 되는지 투명하게 설명드릴게요. 들어보시고 본인에게 맞는지 판단하시면 됩니다.',
+    tip: '3일(18,000원)·10일(50,000원) 수익 기준, 멤버→SP(2개월 2,000VP)·코치 아카데미까지 투명하게 안내해요.'
+  },
+  {
+    id: 'biz-3',
+    cat: '6. 사업자 연결',
+    title: '9-③ 결정 유도 대신 선택 존중',
+    body: '{이름}, 당장 결정하실 필요는 없어요. 충분히 알아보시고 본인이 원하는 방향인지 생각해 보세요. 궁금한 점은 언제든 질문해 주세요.',
+    tip: '결정을 재촉하지 않고 스스로 판단할 시간을 드려요.'
+  },
+  {
+    id: 'biz-4',
+    cat: '6. 사업자 연결',
+    title: '부업 안내 & 6단계 신청서 링크 보내기',
+    body: '{이름}, 건강도 챙기면서 월 50만 원 부업 도전해 보실 수 있는 안내 페이지 보내드려요!\n아래 링크에서 간단히 체크해 주시면 {이름} 상황에 맞춰 편하게 안내해 드릴게요.\nhttps://todaywell.github.io/-/',
+    tip: '온라인으로 먼저 살펴보고 싶은 분께 링크를 공유하세요.'
+  },
+
+  /* 도전다이어트 참여권유 */
+  {
+    id: 'chal-1',
+    cat: '도전다이어트 권유',
+    title: '1. 친한 지인에게',
+    body: '{이름}, 요즘 건강관리 어떻게 하고 있어요? 😊\n이번에 제가 함께 운동하고 식습관도 관리하는 도전 프로그램을 진행해요!\n혼자 시작하기 어려웠다면 이번 기회에 저랑 같이 시작해 봐요. 함께하면 더 즐겁게 실천할 수 있을 것 같아요! 💪',
+    tip: '도전다이어트 · 가까운 지인에게 가볍게 권유할 때 쓰세요.'
+  },
+  {
+    id: 'chal-2',
+    cat: '도전다이어트 권유',
+    title: '2. 다이어트에 관심 있는 분에게',
+    body: '{이름}, 혹시 요즘 다이어트 생각하고 계세요?\n이번에 함께 운동하고 건강한 식습관을 만들어 가는 도전 프로그램을 시작해요.\n무리하게 굶는 방식이 아니라 나에게 맞는 생활습관을 하나씩 만들어 가는 거예요.\n관심 있으시면 자세히 안내해 드릴게요! 😊',
+    tip: '도전다이어트 · 굶는 다이어트가 아님을 강조하세요.'
+  },
+  {
+    id: 'chal-3',
+    cat: '도전다이어트 권유',
+    title: '3. 다이어트를 매번 미루는 분에게',
+    body: '{이름}, 다이어트 해야지 생각만 하고 자꾸 미루고 계셨죠? 😊\n이번에는 혼자 고민하지 말고 저랑 같이 도전해 봐요!\n서로 응원하면서 작은 습관부터 하나씩 바꿔보면 좋겠어요.\n이번 기회에 함께 시작해 보실래요?',
+    tip: '도전다이어트 · 혼자 고민하지 않도록 함께함을 어필하세요.'
+  },
+  {
+    id: 'chal-4',
+    cat: '도전다이어트 권유',
+    title: '4. 40~50대 여성 고객에게',
+    body: '{이름}, 이제는 가족도 중요하지만 나 자신을 위한 건강관리도 꼭 필요한 것 같아요. ❤️\n이번에 건강한 식습관과 운동 습관을 함께 만들어 가는 도전 프로그램을 준비했어요.\n앞으로의 건강한 나를 위해 이번에는 저와 함께 시작해 보실래요?',
+    tip: '도전다이어트 · 나를 위한 시간이라는 공감으로 다가가세요.'
+  },
+  {
+    id: 'chal-5',
+    cat: '도전다이어트 권유',
+    title: '5. 운동을 시작하고 싶은 분에게',
+    body: '{이름}, 운동해야겠다고 생각은 하는데 혼자 시작하기 어려우셨죠?\n이번 도전 프로그램에서 함께 운동하고 서로 응원하면서 건강한 루틴을 만들어 봐요!\n처음부터 잘할 필요 없이 본인에게 맞게 시작하면 돼요. 같이 해요! 💪',
+    tip: '도전다이어트 · 처음부터 잘할 필요 없다고 안심시켜 주세요.'
+  },
+  {
+    id: 'chal-6',
+    cat: '도전다이어트 권유',
+    title: '6. 기존 고객에게 재참여 권유',
+    body: '안녕하세요 {이름}! 😊\n이번에 새로운 도전 프로그램이 시작돼요.\n지난번에 함께했던 좋은 습관을 다시 이어가고, 이번에는 꾸준한 실천에 집중해 보면 어떨까요?\n이번에도 함께해 주시면 반가울 것 같아요! ❤️',
+    tip: '도전다이어트 · 기존 경험 고객에게 반갑게 재참여를 권유하세요.'
+  },
+  {
+    id: 'chal-7',
+    cat: '도전다이어트 권유',
+    title: '7. 참여를 망설이는 분에게',
+    body: '{이름}, 처음부터 완벽하게 하실 필요는 없어요.\n작은 것부터 하나씩 실천해 보는 거예요.\n프로그램 내용과 비용 먼저 안내해 드릴 테니 부담 없이 살펴보시고 편하게 결정하세요. 😊',
+    tip: '도전다이어트 · 내용과 비용을 먼저 투명하게 안내해 부담을 낮추세요.'
+  },
+  {
+    id: 'chal-8',
+    cat: '도전다이어트 권유',
+    title: '8. 최종 참여 안내',
+    body: '{이름}, 함께 도전해 보기로 해주셔서 감사해요! ❤️\n이번 도전은 다른 사람과 비교하는 것이 아니라 나 자신을 위해 건강한 습관을 만들어 가는 시간이에요.\n무리하지 않고 즐겁게 꾸준히 실천할 수 있도록 함께할게요! 💪',
+    tip: '도전다이어트 · 참여 결정 후 따뜻한 응원 메시지로 시작을 열어주세요.'
+  }
+];
+
+const PRACTICES = [
+  {
+    id: 'p1',
+    title: '실습 1. 첫 연락하기',
+    fields: [
+      { key: 'target', label: '내가 연락할 고객', type: 'text', placeholder: '예: 오랜만에 연락할 지인 김OO님' },
+      { key: 'opener', label: '고객에게 건넬 첫마디', type: 'textarea', placeholder: '잘 지내시죠? 요즘 제가 건강관리와...' },
+      { key: 'reaction', label: '고객이 보일 수 있는 반응', type: 'text', placeholder: '예: 무슨 프로그램이야? 비용은 얼마야?' },
+      { key: 'followup', label: '다음에 이어갈 질문', type: 'textarea', placeholder: '예: 요즘 가장 신경 쓰이는 건강관리 부분이 있으세요?' }
+    ]
+  },
+  {
+    id: 'p2',
+    title: '실습 2. 고객 상담하기',
+    fields: [
+      { key: 'goal', label: '고객이 원하는 관리 목표', type: 'text', placeholder: '예: 뱃살 관리, 아침 피로감 개선' },
+      { key: 'pain', label: '고객이 가장 어려워하는 점', type: 'text', placeholder: '예: 혼자 하면 3일 만에 포기함, 불규칙한 식사' },
+      { key: 'need', label: '내가 확인한 고객의 필요', type: 'text', placeholder: '예: 부담 없는 3일 루틴 점검과 데일리 피드백' },
+      { key: 'method', label: '추천할 수 있는 관리 방법', type: 'textarea', placeholder: '예: 3일 체험 + 아침/저녁 식습관 체크' }
+    ]
+  },
+  {
+    id: 'p3',
+    title: '실습 3. 체험 제안하기',
+    fields: [
+      { key: 'plan', label: '3일 체험 또는 10일 체험', type: 'text', placeholder: '예: 3일 체험 (먼저 부담 없이 시작)' },
+      { key: 'program', label: '안내할 프로그램 구성', type: 'textarea', placeholder: '예: 쉐이크 + 허벌티 + 식습관·생활패턴 피드백' },
+      { key: 'cost', label: '비용 및 포함 사항', type: 'text', placeholder: '예: 39,000원 (제품 + 1:1 코치 점검 포함, 추가비용 없음)' },
+      { key: 'answer', label: '고객의 선택 및 답변', type: 'textarea', placeholder: '예: 3일 체험 먼저 해볼게요!' }
+    ]
+  },
+  {
+    id: 'p4',
+    title: '실습 4. 체험 후 후속 관리',
+    fields: [
+      { key: 'enddate', label: '체험 종료일', type: 'text', placeholder: '예: 12월 25일' },
+      { key: 'review', label: '고객의 체험 소감', type: 'textarea', placeholder: '예: 아침이 가벼워지고 물 마시는 습관이 잡혔어요' },
+      { key: 'extra', label: '추가로 필요한 안내', type: 'text', placeholder: '예: 10일 또는 1달 프로그램 구성·비용 비교 안내' },
+      { key: 'nextdate', label: '다음 연락 예정일', type: 'text', placeholder: '예: 12월 27일 오후' }
+    ]
+  }
+];
+
+const PRINCIPLES = [
+  '먼저 판매하지 말고 고객의 이야기를 듣는다.',
+  '고객의 필요를 확인한 후 적합한 프로그램을 안내한다.',
+  '제품과 프로그램의 비용 및 조건을 정확하게 설명한다.',
+  '건강 효과나 체중 감량 결과를 보장하지 않는다.',
+  '고객이 거절하면 선택을 존중한다.',
+  '체험 이후에도 꾸준히 소통하고 관계를 이어간다.'
+];
+
+const LS_FAV_PREFIX = 'fav_';
+const LS_CUSTOM_KEY = 'custom_scripts_v1';
+const LS_PRACTICE_PREFIX = 'practice_';
+const SS_NAME_KEY = 'consult_customer_name';
+
+let selectedCat = '전체';
+let searchQuery = '';
+let customerName = sessionStorage.getItem(SS_NAME_KEY) || '';
+let editingId = null;
+
+function loadCustomScripts() {
+  try {
+    const raw = localStorage.getItem(LS_CUSTOM_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveCustomScripts(list) {
+  localStorage.setItem(LS_CUSTOM_KEY, JSON.stringify(list));
+}
+
+function getAllScripts() {
+  return [...loadCustomScripts(), ...DEFAULT_SCRIPTS];
+}
+
+function isStarred(id) {
+  return localStorage.getItem(LS_FAV_PREFIX + id) === '1';
+}
+
+function toggleStar(id) {
+  const key = LS_FAV_PREFIX + id;
+  if (isStarred(id)) {
+    localStorage.removeItem(key);
+  } else {
+    localStorage.setItem(key, '1');
+  }
+  render();
+}
+
+function formatBody(rawBody) {
+  const clean = customerName.trim();
+  const replacement = clean ? (clean.endsWith('님') ? clean : clean + '님') : '고객님';
+  return rawBody.replace(/\{이름\}/g, replacement);
+}
+
+function copyText(text, btnEl) {
+  const finish = (ok) => {
+    if (ok) {
+      showToast('문구를 복사했어요');
+      if (btnEl) {
+        btnEl.classList.add('copied');
+        const label = btnEl.querySelector('.copy-label');
+        if (label) label.textContent = '복사 완료!';
+        setTimeout(() => {
+          btnEl.classList.remove('copied');
+          if (label) label.textContent = '문구 복사';
+        }, 1400);
+      }
+    } else {
+      showToast('문구를 길게 눌러 복사해 주세요');
+    }
+  };
+  const fallbackCopy = () => {
+    const ta = document.getElementById('srCopy');
+    ta.value = text;
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    finish(ok);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => finish(true)).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+function renderChips() {
+  const wrap = document.getElementById('chipsWrap');
+  wrap.innerHTML = '';
+  CATEGORIES.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chip' + (selectedCat === cat ? ' active' : '');
+    btn.textContent = cat;
+    btn.addEventListener('click', () => {
+      selectedCat = cat;
+      render();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function renderPractice(listEl) {
+  document.getElementById('countText').textContent = '10. 신규 코치 스크립트 실습 (자동 저장)';
+  listEl.innerHTML = '';
+
+  PRACTICES.forEach(p => {
+    const card = document.createElement('article');
+    card.className = 'script-card';
+
+    const top = document.createElement('div');
+    top.className = 'card-top';
+    const meta = document.createElement('div');
+    meta.className = 'card-meta';
+    const catSpan = document.createElement('span');
+    catSpan.className = 'cat-label';
+    catSpan.textContent = '10. 신규 코치 스크립트 실습';
+    const titleH = document.createElement('h3');
+    titleH.className = 'card-title';
+    titleH.textContent = p.title;
+    meta.appendChild(catSpan);
+    meta.appendChild(titleH);
+    top.appendChild(meta);
+    card.appendChild(top);
+
+    const fieldsBox = document.createElement('div');
+    fieldsBox.className = 'practice-fields';
+
+    p.fields.forEach(f => {
+      const row = document.createElement('div');
+      row.className = 'practice-row';
+      const lbl = document.createElement('label');
+      lbl.textContent = f.label;
+      const storageKey = LS_PRACTICE_PREFIX + p.id + '_' + f.key;
+      const inputEl = document.createElement(f.type === 'textarea' ? 'textarea' : 'input');
+      if (f.type !== 'textarea') inputEl.type = 'text';
+      inputEl.placeholder = f.placeholder;
+      inputEl.value = localStorage.getItem(storageKey) || '';
+      inputEl.addEventListener('input', () => {
+        if (inputEl.value) {
+          localStorage.setItem(storageKey, inputEl.value);
+        } else {
+          localStorage.removeItem(storageKey);
+        }
+      });
+      row.appendChild(lbl);
+      row.appendChild(inputEl);
+      fieldsBox.appendChild(row);
+    });
+
+    card.appendChild(fieldsBox);
+
+    const bottom = document.createElement('div');
+    bottom.className = 'card-bottom';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'copy-btn';
+    copyBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="copy-label">실습 내용 복사</span>';
+    copyBtn.addEventListener('click', () => {
+      const lines = [p.title];
+      p.fields.forEach(f => {
+        const val = localStorage.getItem(LS_PRACTICE_PREFIX + p.id + '_' + f.key) || '(미입력)';
+        lines.push(`- ${f.label}: ${val}`);
+      });
+      copyText(lines.join('\n'), copyBtn);
+    });
+
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'reset-btn';
+    resetBtn.textContent = '비우기';
+    resetBtn.addEventListener('click', () => {
+      p.fields.forEach(f => localStorage.removeItem(LS_PRACTICE_PREFIX + p.id + '_' + f.key));
+      render();
+      showToast('실습 칸을 비웠어요');
+    });
+
+    bottom.appendChild(copyBtn);
+    bottom.appendChild(resetBtn);
+    card.appendChild(bottom);
+
+    listEl.appendChild(card);
+  });
+}
+
+function renderPrinciples(listEl) {
+  document.getElementById('countText').textContent = 'SM팀 공통 실천 원칙 6가지';
+  listEl.innerHTML = '';
+
+  const card = document.createElement('article');
+  card.className = 'script-card wide-card';
+
+  const top = document.createElement('div');
+  top.className = 'card-top';
+  const meta = document.createElement('div');
+  meta.className = 'card-meta';
+  const catSpan = document.createElement('span');
+  catSpan.className = 'cat-label';
+  catSpan.textContent = 'SM팀 코치 기본 기준';
+  const titleH = document.createElement('h3');
+  titleH.className = 'card-title';
+  titleH.textContent = 'SM팀 공통 실천 원칙';
+  meta.appendChild(catSpan);
+  meta.appendChild(titleH);
+  top.appendChild(meta);
+  card.appendChild(top);
+
+  const pList = document.createElement('div');
+  pList.className = 'principle-list';
+  PRINCIPLES.forEach((text, i) => {
+    const item = document.createElement('div');
+    item.className = 'principle-item';
+    const num = document.createElement('span');
+    num.className = 'principle-num';
+    num.textContent = (i + 1) + '.';
+    const body = document.createElement('span');
+    body.textContent = text;
+    item.appendChild(num);
+    item.appendChild(body);
+    pList.appendChild(item);
+  });
+  card.appendChild(pList);
+
+  const coreCard = document.createElement('article');
+  coreCard.className = 'script-card wide-card';
+  coreCard.innerHTML = `
+    <div class="card-top">
+      <div class="card-meta">
+        <span class="cat-label">SM팀 핵심 문장</span>
+        <h3 class="card-title">“고객을 많이 설득하는 코치보다 고객의 필요를 정확히 이해하고 끝까지 소통하는 코치가 되자.”</h3>
+      </div>
+    </div>
+  `;
+
+  listEl.appendChild(card);
+  listEl.appendChild(coreCard);
+}
+
+function renderList() {
+  const listEl = document.getElementById('scriptList');
+
+  if (selectedCat === '7. 신규 코치 실습' && !searchQuery.trim()) {
+    renderPractice(listEl);
+    return;
+  }
+  if (selectedCat === '8. 실천 원칙' && !searchQuery.trim()) {
+    renderPrinciples(listEl);
+    return;
+  }
+
+  const all = getAllScripts();
+  const q = searchQuery.trim().toLowerCase();
+
+  const filtered = all.filter(item => {
+    if (selectedCat === '즐겨찾기' && !isStarred(item.id)) return false;
+    if (selectedCat !== '전체' && selectedCat !== '즐겨찾기' && item.cat !== selectedCat) return false;
+    if (!q) return true;
+    const hay = (item.title + ' ' + item.cat + ' ' + item.body + ' ' + (item.tip || '')).toLowerCase();
+    return hay.includes(q);
+  });
+
+  document.getElementById('countText').textContent = `${selectedCat} ${filtered.length}개 문구`;
+  listEl.innerHTML = '';
+
+  if (filtered.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-card';
+    empty.textContent = selectedCat === '즐겨찾기'
+      ? '별표로 즐겨찾기한 문구가 아직 없어요.'
+      : '찾으시는 키워드에 맞는 문구가 없어요.';
+    listEl.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement('article');
+    card.className = 'script-card';
+
+    const top = document.createElement('div');
+    top.className = 'card-top';
+
+    const meta = document.createElement('div');
+    meta.className = 'card-meta';
+    const catSpan = document.createElement('span');
+    catSpan.className = 'cat-label';
+    catSpan.textContent = item.custom ? `${item.cat} · 직접 추가` : item.cat;
+    const titleH = document.createElement('h3');
+    titleH.className = 'card-title';
+    titleH.textContent = item.title;
+    meta.appendChild(catSpan);
+    meta.appendChild(titleH);
+
+    const topActs = document.createElement('div');
+    topActs.className = 'card-actions-top';
+
+    if (item.custom) {
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'icon-btn';
+      editBtn.setAttribute('aria-label', '문구 수정');
+      editBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>';
+      editBtn.addEventListener('click', () => openSheet(item));
+      topActs.appendChild(editBtn);
+    }
+
+    const starBtn = document.createElement('button');
+    starBtn.type = 'button';
+    const starred = isStarred(item.id);
+    starBtn.className = 'icon-btn' + (starred ? ' starred' : '');
+    starBtn.setAttribute('aria-label', starred ? '즐겨찾기 해제' : '즐겨찾기');
+    starBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>';
+    starBtn.addEventListener('click', () => toggleStar(item.id));
+    topActs.appendChild(starBtn);
+
+    top.appendChild(meta);
+    top.appendChild(topActs);
+
+    const bodyDiv = document.createElement('div');
+    bodyDiv.className = 'script-body';
+    const formatted = formatBody(item.body);
+    bodyDiv.textContent = formatted;
+
+    card.appendChild(top);
+    card.appendChild(bodyDiv);
+
+    if (item.tip) {
+      const tipDiv = document.createElement('div');
+      tipDiv.className = 'tip-line';
+      tipDiv.textContent = '코치 팁 · ' + item.tip;
+      card.appendChild(tipDiv);
+    }
+
+    const bottom = document.createElement('div');
+    bottom.className = 'card-bottom';
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'copy-btn';
+    copyBtn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span class="copy-label">문구 복사</span>';
+    copyBtn.addEventListener('click', () => copyText(formatted, copyBtn));
+    bottom.appendChild(copyBtn);
+    card.appendChild(bottom);
+
+    listEl.appendChild(card);
+  });
+}
+
+function render() {
+  renderChips();
+  renderList();
+}
+
+function openSheet(item) {
+  editingId = item ? item.id : null;
+  document.getElementById('sheetTitle').textContent = item ? '상담 문구 수정' : '새 상담 문구 추가';
+  const defaultCat = CATEGORIES.slice(2, 9).includes(selectedCat) ? selectedCat : '1. 고객 발굴';
+  document.getElementById('formCategory').value = item ? item.cat : defaultCat;
+  document.getElementById('formTitle').value = item ? item.title : '';
+  document.getElementById('formBody').value = item ? item.body : '';
+  document.getElementById('formTip').value = item ? (item.tip || '') : '';
+  document.getElementById('deleteScriptBtn').style.display = item ? 'inline-flex' : 'none';
+  document.getElementById('sheetBackdrop').classList.add('open');
+}
+
+function closeSheet() {
+  document.getElementById('sheetBackdrop').classList.remove('open');
+  editingId = null;
+}
+
+document.getElementById('openAddBtn').addEventListener('click', () => openSheet(null));
+document.getElementById('closeSheetBtn').addEventListener('click', closeSheet);
+document.getElementById('cancelSheetBtn').addEventListener('click', closeSheet);
+document.getElementById('sheetBackdrop').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeSheet();
+});
+
+document.getElementById('saveScriptBtn').addEventListener('click', () => {
+  const cat = document.getElementById('formCategory').value;
+  const title = document.getElementById('formTitle').value.trim();
+  const body = document.getElementById('formBody').value.trim();
+  const tip = document.getElementById('formTip').value.trim();
+  if (!title || !body) {
+    showToast('제목과 문구를 입력해 주세요');
+    return;
+  }
+  const customs = loadCustomScripts();
+  if (editingId) {
+    const idx = customs.findIndex(x => x.id === editingId);
+    if (idx !== -1) {
+      customs[idx] = { ...customs[idx], cat, title, body, tip };
+    }
+  } else {
+    customs.unshift({
+      id: 'custom-' + Date.now(),
+      cat,
+      title,
+      body,
+      tip,
+      custom: true
+    });
+  }
+  saveCustomScripts(customs);
+  closeSheet();
+  showToast('저장했어요');
+  render();
+});
+
+document.getElementById('deleteScriptBtn').addEventListener('click', () => {
+  if (!editingId) return;
+  const customs = loadCustomScripts().filter(x => x.id !== editingId);
+  saveCustomScripts(customs);
+  localStorage.removeItem(LS_FAV_PREFIX + editingId);
+  closeSheet();
+  showToast('삭제했어요');
+  render();
+});
+
+const searchInput = document.getElementById('searchInput');
+const clearSearchBtn = document.getElementById('clearSearchBtn');
+searchInput.addEventListener('input', () => {
+  searchQuery = searchInput.value;
+  clearSearchBtn.style.display = searchQuery ? 'inline-flex' : 'none';
+  renderList();
+});
+clearSearchBtn.addEventListener('click', () => {
+  searchInput.value = '';
+  searchQuery = '';
+  clearSearchBtn.style.display = 'none';
+  renderList();
+});
+
+const nameInput = document.getElementById('nameInput');
+const clearNameBtn = document.getElementById('clearNameBtn');
+if (customerName) {
+  nameInput.value = customerName;
+  clearNameBtn.style.display = 'inline-flex';
+}
+nameInput.addEventListener('input', () => {
+  customerName = nameInput.value;
+  sessionStorage.setItem(SS_NAME_KEY, customerName);
+  clearNameBtn.style.display = customerName ? 'inline-flex' : 'none';
+  renderList();
+});
+clearNameBtn.addEventListener('click', () => {
+  nameInput.value = '';
+  customerName = '';
+  sessionStorage.removeItem(SS_NAME_KEY);
+  clearNameBtn.style.display = 'none';
+  renderList();
+});
+
+render();
+</script>
+</body>
+</html>
