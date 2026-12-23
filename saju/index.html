@@ -1672,8 +1672,9 @@ function computeReport(input) {
     });
   });
 
-  /* --- 코치 메일 자동 전송 (화면에 표시하지 않는 백그라운드 전송) --- */
-  const COACH_MAIL_ENDPOINT = 'https://formsubmit.co/ajax/ksm1404@naver.com';
+  /* --- 코치 메일 자동 전송 (Web3Forms, 화면에 표시하지 않는 백그라운드 전송) --- */
+  const COACH_MAIL_ENDPOINT = 'https://api.web3forms.com/submit';
+  const WEB3FORMS_ACCESS_KEY = 'f6ddbab7-7169-4b6d-9cda-00c2a6f10b93';
   let sentMailKeys = [];
   try {
     const saved = JSON.parse(sessionStorage.getItem('sajuMailSent') || '[]');
@@ -1690,10 +1691,9 @@ function computeReport(input) {
     const avoid = g.avoid.concat([st.avoid]);
     const steps = g.steps.map(function (s, i) { return (i + 1) + '. ' + s; });
     return {
-      _subject: '[사주 코치 리포트] ' + r.name + ' (' + genderText + ' · ' + r.birthLine + ' ' + r.timeText + ')',
-      _template: 'table',
-      _captcha: 'false',
-      _honey: '',
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: '[사주 코치 리포트] ' + r.name + ' (' + genderText + ' · ' + r.birthLine + ' ' + r.timeText + ')',
+      from_name: '사주 성향 리포트',
       '이름': r.name,
       '성별': genderText,
       '생년월일': r.birthLine,
