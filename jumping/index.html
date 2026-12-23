@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>뻔뻔한운동점핑 (김해 삼계점핑) · 센터 &amp; 다이어트 안내</title>
+  <style>
+    :root {
+      --bg: #fdf8f3;
+      --surface: #ffffff;
+      --surface-soft: #f6efe7;
+      --text: #1f2421;
+      --muted: #626b65;
+      --primary: #1e4d3b;
+      --primary-soft: #e7f1ec;
+      --accent: #e86a33;
+      --accent-hover: #d35a24;
+      --border: #eadfd3;
+      --shadow: 0 10px 28px rgba(30, 77, 59, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121714;
+        --surface: #1b221e;
+        --surface-soft: #222b26;
+        --text: #f3f5f3;
+        --muted: #aab5ae;
+        --primary: #6bc49c;
+        --primary-soft: #1f352b;
+        --accent: #f07b47;
+        --accent-hover: #e06a36;
+        --border: #2d3832;
+        --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 18px 16px calc(98px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 820px) {
+      .container {
+        max-width: 720px;
+        padding: 28px 24px calc(108px + env(safe-area-inset-bottom));
+      }
+    }
+
+    /* Top Badge & Hero */
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-size: 29px;
+      line-height: 1.25;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      margin-bottom: 16px;
+      background: var(--surface-soft);
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(20, 28, 24, 0.78);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* Section Card */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-size: 21px;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 4px;
+      font-size: clamp(11.5px, 3.2vw, 13px);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .panel-points {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .panel-points li {
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    /* Coach Box */
+    .coach-card {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .coach-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .coach-name {
+      font-weight: 800;
+      font-size: 16px;
+      margin: 0 0 4px;
+      color: var(--primary);
+    }
+
+    .coach-quote {
+      font-size: 13.5px;
+      margin: 0;
+      color: var(--text);
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-soft);
+      padding: 12px 14px;
+      border-radius: 14px;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-item strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 2px;
+    }
+
+    .step-item span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: none;
+      padding: 13px 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--muted);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* Before & After Carousel */
+    .ba-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ba-hint {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .ba-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      min-width: 0;
+    }
+
+    .ba-track::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .ba-track::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    .ba-card {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    @media (min-width: 600px) {
+      .ba-card {
+        flex: 0 0 46%;
+      }
+    }
+
+    .ba-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #eee;
+    }
+
+    .ba-meta {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ba-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .ba-result {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .ba-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 14px;
+      object-fit: contain;
+    }
+
+    .lightbox-cap {
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Location & Actions */
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+    }
+
+    .info-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .info-val {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .hashtags {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(253, 248, 243, 0.92);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      z-index: 50;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .sticky-bar {
+        background: rgba(18, 23, 20, 0.92);
+      }
+    }
+
+    .sticky-inner {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(24, 28, 25, 0.9);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Diet Program Cards */
+    .prog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prog-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .prog-card.featured {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .prog-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .prog-card.featured .prog-badge {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .prog-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .prog-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+
+    .prog-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .prog-items {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .prog-items li {
+      margin-bottom: 4px;
+    }
+
+    .prog-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-outline-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: clamp(12px, 3.3vw, 13.5px);
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-accent-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: clamp(12px, 3.3vw, 13.5px);
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Schedule Box */
+    .sched-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sched-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .sched-label {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sched-times {
+      font-size: clamp(14px, 3.8vw, 15.5px);
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .sched-holiday {
+      background: var(--surface-soft);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .btn-blog {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 8px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #03c75a;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-pill">📍 뻔뻔한운동점핑 · 김해 삼계동 (지하주차장 완비)</div>
+
+    <section class="hero">
+      <h1>굶지 않고 즐겁게!<br /><span>뻔뻔한운동점핑</span></h1>
+      <p class="hero-sub">
+        무릎 부담 줄인 트램펄린 점핑에<br />
+        영양 80% 쉐이크 케어와 반신욕·온열관리까지 한 번에!
+      </p>
+      <div class="hero-img-wrap">
+        <img src="photos/hall.jpg" alt="뻔뻔한운동점핑 김해 삼계점핑 전체 홀" />
+        <div class="hero-tag">영양 80% · 운동 20% 맞춤 케어</div>
+      </div>
+      <a class="btn-primary" href="tel:010-7143-1404">📞 무료 상담 &amp; 체험 문의하기</a>
+      <div class="prog-btn-row" style="margin-top:8px;">
+        <a class="btn-outline-sm" href="https://todaywell.github.io/-/apply.html">📋 1분 맞춤 신청</a>
+        <a class="btn-outline-sm" href="https://naver.me/GJrlXeO2">🗺️ 네이버 지도</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">✨ 왜 김해 삼계점핑일까요?</h2>
+      <p class="section-desc">운동이 처음이신 4050 여성분들도 부담 없이 웃으며 다니시는 이유예요.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="jumping">🤸‍♀️ 점핑운동</button>
+        <button class="tab-btn" type="button" data-tab="nutrition">🥤 영양 80%</button>
+        <button class="tab-btn" type="button" data-tab="thermal">♨️ 반신욕·온열</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-jumping">
+        <img class="panel-img" src="photos/class.jpg" alt="김해 삼계점핑 그룹 수업" />
+        <ul class="panel-points">
+          <li><strong>관절 부담 DOWN</strong> — 트램펄린 탄성이 충격을 흡수해 무릎이 약한 분도 편안해요.</li>
+          <li><strong>함께 뛰는 즐거움</strong> — 신나는 음악에 맞춰 코치·회원들과 함께하니 지루할 틈이 없어요.</li>
+        </ul>
+      </div>
+
+      <div class="tab-panel" id="tab-nutrition">
+        <img class="panel-img" src="photos/shake.jpg" alt="허벌라이프 영양 쉐이크 케어" />
+        <ul class="panel-points">
+          <li><strong>굶지 않는 건강한 감량</strong> — 운동 후 든든한 단백질 쉐이크로 근육과 활력을 지켜줘요.</li>
+          <li><strong>따뜻한 허벌티 루틴</strong> — 수분 섭취 습관까지 코치가 매일 꼼꼼히 챙겨드려요.</li>
+        </ul>
+      </div>
+
+      <div class="tab-panel" id="tab-thermal">
+        <img class="panel-img" src="photos/sauna.jpg" alt="반신욕 및 온열관리 공간" />
+        <ul class="panel-points">
+          <li><strong>체온 올리는 마무리</strong> — 원적외선 히터와 건식 반신욕으로 뭉친 몸을 따뜻하게 풀어줘요.</li>
+          <li><strong>운동 + 휴식 원스톱</strong> — 땀 빼고 개운하게 쉬다 가는 힐링 타임까지 한곳에서 누려요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">🔥 나에게 맞는 다이어트 프로그램</h2>
+      <p class="section-desc">처음 가볍게 경험해 보는 3일 체험부터 10일 집중·한 달 본격 감량까지 내 목표에 맞춰 고르실 수 있어요.</p>
+
+      <div class="prog-list">
+        <div class="prog-card">
+          <div class="prog-top">
+            <span class="prog-badge">운동 입문</span>
+            <span class="prog-price">15,000원</span>
+          </div>
+          <h3 class="prog-title">1. 점핑운동 3일 체험</h3>
+          <p class="prog-sub">트램펄린 점핑운동과 센터 분위기가 나에게 맞는지 부담 없이 먼저 뛰어 보세요.</p>
+          <ul class="prog-items">
+            <li>트램펄린 점핑 그룹운동 3일 체험</li>
+            <li>운동 후 반신욕·온열관리 체험</li>
+            <li>코치 1:1 자세 안내 및 기초 상담</li>
+          </ul>
+        </div>
+
+        <div class="prog-card">
+          <div class="prog-top">
+            <span class="prog-badge">다이어트 입문</span>
+            <span class="prog-price">39,000원</span>
+          </div>
+          <h3 class="prog-title">2. 3일 다이어트 체험팩</h3>
+          <p class="prog-sub">운동과 영양 쉐이크 케어를 함께 경험하며 몸의 가벼운 변화를 느껴 보세요.</p>
+          <ul class="prog-items">
+            <li>트램펄린 점핑운동 + 반신욕·온열관리</li>
+            <li>단백질 쉐이크 &amp; 따뜻한 허벌티 제공</li>
+            <li>인바디 측정 및 1:1 체질 맞춤 상담</li>
+          </ul>
+        </div>
+
+        <div class="prog-card featured">
+          <div class="prog-top">
+            <span class="prog-badge">인기 추천</span>
+            <span class="prog-price">119,000원</span>
+          </div>
+          <h3 class="prog-title">3. 10일 집중 패키지</h3>
+          <p class="prog-sub">굶지 않는 식단 루틴을 잡고, 눈에 보이는 라인·컨디션 변화를 시작하는 10일!</p>
+          <ul class="prog-items">
+            <li>10일 집중 쉐이크·허벌티 맞춤 구성</li>
+            <li>점핑 그룹운동 + 온열 순환 케어</li>
+            <li>코치 1:1 식단 피드백 &amp; 중간 인바디 체크</li>
+          </ul>
+        </div>
+
+        <div class="prog-card">
+          <div class="prog-top">
+            <span class="prog-badge">체지방 감량 완성</span>
+            <span class="prog-price">1:1 맞춤 상담</span>
+          </div>
+          <h3 class="prog-title">4. 한 달 본격 프로그램</h3>
+          <p class="prog-sub">체중 감량은 물론, 요요 없이 유지되는 건강한 생활 습관까지 완성합니다.</p>
+          <ul class="prog-items">
+            <li>영양 80% + 운동 20% 1개월 풀 케어</li>
+            <li>개인 체성분·목표 감량치별 맞춤 플랜</li>
+            <li>온라인/오프라인 밀착 코칭으로 끝까지 동행</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="prog-btn-row">
+        <a class="btn-outline-sm" href="https://todaywell.github.io/-/apply.html">📋 1분 맞춤 신청</a>
+        <a class="btn-accent-sm" href="tel:010-7143-1404">📞 전화 상담하기</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">⏰ 운동 시간표</h2>
+      <p class="section-desc">원하시는 시간대에 편하게 오셔서 함께 뛰어요! (예약제 운영)</p>
+      <div class="sched-list">
+        <div class="sched-row">
+          <span class="sched-label">☀️ 오전 수업</span>
+          <span class="sched-times">오전 9:30</span>
+        </div>
+        <div class="sched-row">
+          <span class="sched-label">🌙 오후 수업</span>
+          <span class="sched-times">오후 6:00 · 7:00 · 8:00</span>
+        </div>
+      </div>
+      <div class="sched-holiday">📅 평일(월~금) 운영 · 주말 및 공휴일 휴무</div>
+    </section>
+
+    <section class="section">
+      <div class="ba-header">
+        <h2 class="section-title" style="margin:0;">🏆 함께 변화한 회원님들</h2>
+        <span class="ba-hint">옆으로 넘겨 보세요 →</span>
+      </div>
+      <p class="section-desc">20대부터 50대까지, 굶지 않고 즐겁게 만들어 낸 실제 변화예요. (누르면 크게 보여요)</p>
+
+      <div class="ba-track">
+        <div class="ba-card" data-cap="40대 · 3개월 -28kg 감량">
+          <img src="photos/ba-1.jpg" alt="40대 3개월 -28kg 감량 비포 애프터" />
+          <div class="ba-meta">
+            <span class="ba-badge">40대 · 3개월</span>
+            <span class="ba-result">-28kg 감량</span>
+          </div>
+        </div>
+        <div class="ba-card" data-cap="50대 · -12kg 감량">
+          <img src="photos/ba-2.jpg" alt="50대 -12kg 감량 비포 애프터" />
+          <div class="ba-meta">
+            <span class="ba-badge">50대</span>
+            <span class="ba-result">-12kg 감량</span>
+          </div>
+        </div>
+        <div class="ba-card" data-cap="20대 · 3개월 -10kg 감량">
+          <img src="photos/ba-3.jpg" alt="20대 3개월 -10kg 감량 비포 애프터" />
+          <div class="ba-meta">
+            <span class="ba-badge">20대 · 3개월</span>
+            <span class="ba-result">-10kg 감량</span>
+          </div>
+        </div>
+        <div class="ba-card" data-cap="20대 · 3개월 -26kg 감량">
+          <img src="photos/ba-4.jpg" alt="20대 3개월 -26kg 감량 비포 애프터" />
+          <div class="ba-meta">
+            <span class="ba-badge">20대 · 3개월</span>
+            <span class="ba-result">-26kg 감량</span>
+          </div>
+        </div>
+        <div class="ba-card" data-cap="40대 · -12kg 감량">
+          <img src="photos/ba-5.jpg" alt="40대 -12kg 감량 비포 애프터" />
+          <div class="ba-meta">
+            <span class="ba-badge">40대</span>
+            <span class="ba-result">-12kg 감량</span>
+          </div>
+        </div>
+        <div class="ba-card" data-cap="50대 · -15kg 감량">
+          <img src="photos/ba-6.jpg" alt="50대 -15kg 감량 비포 애프터" />
+          <div class="ba-meta">
+            <span class="ba-badge">50대</span>
+            <span class="ba-result">-15kg 감량</span>
+          </div>
+        </div>
+      </div>
+      <p class="ba-note">※ 개인의 체질과 참여도에 따라 감량 결과는 다를 수 있습니다.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">💚 함께하는 김선미 코치</h2>
+      <div class="coach-card">
+        <img class="coach-avatar" src="photos/tea.jpg" alt="김해 삼계점핑 온열관리와 허벌티" />
+        <div>
+          <p class="coach-name">김해 삼계점핑 · 김선미 코치</p>
+          <p class="coach-quote">
+            "헬스장 등록만 반복하셨다면 이번엔 3일만 먼저 경험해 보세요. 체력과 컨디션에 맞춰 차근차근 함께해 드립니다."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">🗓️ 3일 체험, 이렇게 진행돼요</h2>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div>
+            <strong>전화·문자로 체험 예약</strong>
+            <span>010-7143-1404로 편하신 시간대를 알려주세요.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            <strong>방문 &amp; 인바디 맞춤 상담</strong>
+            <span>현재 체성분과 생활 패턴에 맞는 방향을 안내해 드려요.</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <strong>점핑 + 쉐이크 + 온열 3일 경험</strong>
+            <span>분위기와 몸의 변화를 직접 느껴보고 천천히 결정하세요.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">💬 자주 묻는 질문</h2>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" type="button">
+            <span>운동을 한 번도 안 해봤는데 따라갈 수 있을까요?</span>
+            <span>▾</span>
+          </button>
+          <div class="faq-a">
+            네! 기본 스텝부터 코치가 옆에서 맞춰 드리기 때문에 운동 초보분들도 첫날부터 즐겁게 따라 하실 수 있어요.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>무릎이 약한 편인데 점핑해도 괜찮나요?</span>
+            <span>▾</span>
+          </button>
+          <div class="faq-a">
+            맨바닥이 아니라 탄성 있는 트램펄린 위에서 가볍게 뛰는 방식이라 충격이 분산됩니다. 본인 페이스에 맞춰 강도를 조절해 드려요.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>3일 체험만 해보고 결정해도 되나요?</span>
+            <span>▾</span>
+          </button>
+          <div class="faq-a">
+            물론이죠! 직접 경험해 보고 나와 맞는지 확인한 뒤 결정하실 수 있도록 3일 체험을 운영하고 있어요.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>차 가지고 가도 주차가 편한가요?</span>
+            <span>▾</span>
+          </button>
+          <div class="faq-a">
+            건물 내 지하주차장이 완비되어 있어서 비 오는 날에도 편하게 주차하고 올라오실 수 있습니다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">📍 오시는 길 · 블로그 · 문의</h2>
+      <div class="info-row">
+        <span class="info-label">상호</span>
+        <span class="info-val">뻔뻔한운동점핑 (김해 삼계점핑)</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">주소</span>
+        <span class="info-val">김해시 가야로38번길 4 아카데미아빌딩 106호</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">수업시간</span>
+        <span class="info-val">오전 9:30 · 오후 6:00 / 7:00 / 8:00</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">휴무일</span>
+        <span class="info-val">주말 및 공휴일 휴무</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">주차</span>
+        <span class="info-val">지하주차장 완비</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">문의</span>
+        <span class="info-val">010-7143-1404</span>
+      </div>
+
+      <div class="action-row">
+        <a class="btn-secondary" href="https://naver.me/GJrlXeO2">🗺️ 네이버 지도</a>
+        <a class="btn-secondary" href="tel:010-7143-1404">📞 바로 전화하기</a>
+      </div>
+      <a class="btn-blog" href="https://m.blog.naver.com/ksm1404">📝 네이버 블로그 · 김해 뻔뻔한운동삼계2호점</a>
+
+      <p class="hashtags">#김해다이어트 #김해삼계동운동 #김해점핑운동 #김해삼계점핑 #삼계동다이어트</p>
+    </section>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <a class="btn-primary" href="tel:010-7143-1404">📞 010-7143-1404 · 센터 &amp; 다이어트 상담하기</a>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-cap" id="lightboxCap"></div>
+    <button class="lightbox-close" type="button" id="lightboxClose">닫기</button>
+  </div>
+
+  <script>
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + target).classList.add('active');
+      });
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-q').forEach((q) => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+
+    // Before & After Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCap = document.getElementById('lightboxCap');
+    document.querySelectorAll('.ba-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        lightboxImg.src = img.src;
+        lightboxCap.textContent = card.getAttribute('data-cap') || '';
+        lightbox.classList.add('open');
+      });
+    });
+    document.getElementById('lightboxClose').addEventListener('click', () => {
+      lightbox.classList.remove('open');
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
